@@ -130,23 +130,91 @@
                     <li>Firebase RTDB + Auth</li>
                     <li>Vercel CI/CD</li>
                   </ul>
-                  <ul class="highlights">
-                    <li>Diagnosed two production data-loss incidents, traced them to last-writer-wins clock stamping, and shipped server-enforced compare-and-swap in Firebase security rules, verified by replaying the incident</li>
-                    <li>Directed a multi-phase refactor from monolith to modular hooks and components</li>
-                    <li>Encoded operational constraints: table-clustering rules, per-cluster capacity, seating-displacement protection</li>
-                    <li>Modelled the physical room as configurable data: a drag-and-drop floor-plan editor in centimetres, rendered as a live top-down Plan view with a scrubbable time ruler</li>
-                    <li>Designed staff / manager / admin roles with per-person capability overrides, enforced in Firebase security rules as well as in the UI, with a last-admin lockout guard</li>
-                    <li>Built a gift-voucher ledger: manual or generated codes that are never reused, partial redemptions, balances that follow the guest to their next booking, and reversals that leave a record</li>
-                    <li>Added an admin activity log of every change, with no names stored in log text so a customer's data erasure also erases them from the log</li>
-                    <li>Added guest and occasion tags that follow a guest from booking to booking, filter the list, and are erased with the customer</li>
-                    <li>Added a schema gate: a device still on an older version stops saving and asks to be refreshed, so it can't overwrite newer data</li>
-                    <li>Gave staff control over locked tables: Unlock on the status card, Reshuffle that offers to unlock instead of overriding, and a Reassign that says why it can't</li>
-                    <li>Made the restaurant's time zone a setting: every clock in the app reads through one module, and a device in another zone shows the restaurant's time and says so</li>
-                    <li>Added crash reporting into the activity log: every uncaught error leaves one entry, admins see new crashes from the header, and a crash's stack can be rebuilt on demand</li>
-                    <li>Ran a touch and accessibility pass: 4.5:1 contrast on every button, 28px tap targets, larger text, a compact tablet layout, pull to refresh and undo on every move</li>
-                    <li>Taught the optimiser to give each party in a swap only the tables it needs and to check every day ahead, opened the day summary with every note and tag in time order, and wrote a hover description for every control</li>
-                    <li>Shipped WhatsApp booking intake parsed by an LLM via serverless functions, with photos, voice notes and PDFs, a monthly cost counter, and the restaurant's WhatsApp Business app sharing the same number; behind an admin module switch, with the test simulator stripped from production builds; a moved booking drafts the guest's reply, the 24-hour reply window is shown in its last four hours, automatic drafts are capped per number, and a customer's words are never treated as instructions</li>
-                  </ul>
+                  <section class="hl" aria-roledescription="carousel" aria-label="Highlights">
+                    <div class="hl-head">
+                      <span class="hl-eyebrow">Highlights</span>
+                      <span class="hl-count" aria-live="polite">1 / 18</span>
+                      <div class="hl-nav">
+                        <button type="button" class="hl-btn hl-prev" aria-label="Previous highlight" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+                        <button type="button" class="hl-btn hl-next" aria-label="Next highlight"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+                      </div>
+                    </div>
+                    <ol class="hl-track" tabindex="0">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="1 of 18: Data-loss fix">
+                        <h4 class="hl-title">Data-loss fix</h4>
+                        <p>Diagnosed two production data-loss incidents, traced them to last-writer-wins clock stamping, and shipped server-enforced compare-and-swap in Firebase security rules, verified by replaying the incident</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="2 of 18: PIN login">
+                        <h4 class="hl-title">PIN login</h4>
+                        <p>Built PIN login for the shared restaurant tablet: each 4-digit unlock switches the real database sign-in, so every change is credited to the person who made it. Easy PINs are refused, wrong tries pause and then clear the PIN, the tablet locks itself when idle and at opening, the shift split, closing and the end of the day, a manager&#39;s PIN can approve one refused action, an admin can lock every tablet at once, and every sign-in is written to the activity log</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="3 of 18: Roles in the rules">
+                        <h4 class="hl-title">Roles in the rules</h4>
+                        <p>Designed staff / manager / admin roles with per-person capability overrides, enforced in Firebase security rules as well as in the UI, with a last-admin lockout guard</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="4 of 18: WhatsApp intake">
+                        <h4 class="hl-title">WhatsApp intake</h4>
+                        <p>Shipped WhatsApp booking intake parsed by an LLM via serverless functions, with photos, voice notes and PDFs, a monthly cost counter, and the restaurant's WhatsApp Business app sharing the same number; behind an admin module switch, with the test simulator stripped from production builds; a moved booking drafts the guest's reply, the 24-hour reply window is shown in its last four hours, automatic drafts are capped per number, and a customer's words are never treated as instructions</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="5 of 18: Modular refactor">
+                        <h4 class="hl-title">Modular refactor</h4>
+                        <p>Directed a multi-phase refactor from monolith to modular hooks and components</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="6 of 18: Seating rules">
+                        <h4 class="hl-title">Seating rules</h4>
+                        <p>Encoded operational constraints: table-clustering rules, per-cluster capacity, seating-displacement protection; then taught the optimiser to give each party in a swap only the tables it needs and to check every day ahead</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="7 of 18: Room as data">
+                        <h4 class="hl-title">Room as data</h4>
+                        <p>Modelled the physical room as configurable data: a drag-and-drop floor-plan editor in centimetres, rendered as a live top-down Plan view with a scrubbable time ruler</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="8 of 18: Gift vouchers">
+                        <h4 class="hl-title">Gift vouchers</h4>
+                        <p>Built a gift-voucher ledger: manual or generated codes that are never reused, partial redemptions, balances that follow the guest to their next booking, and reversals that leave a record</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="9 of 18: Schema gate">
+                        <h4 class="hl-title">Schema gate</h4>
+                        <p>Added a schema gate: a device still on an older version stops saving and asks to be refreshed, so it can't overwrite newer data</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="10 of 18: Activity log">
+                        <h4 class="hl-title">Activity log</h4>
+                        <p>Added an admin activity log of every change, with no names stored in log text so a customer's data erasure also erases them from the log</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="11 of 18: Settings Undo">
+                        <h4 class="hl-title">Settings Undo</h4>
+                        <p>Made every change in Settings undoable: one history for the whole dialog, a pill that names the step, and an undo that refuses, with the reason, when another device has changed that setting since</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="12 of 18: Crash trail">
+                        <h4 class="hl-title">Crash trail</h4>
+                        <p>Added crash reporting into the activity log: every uncaught error leaves one entry, admins see new crashes from the header, and a crash's stack can be rebuilt on demand</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="13 of 18: Time zone">
+                        <h4 class="hl-title">Time zone</h4>
+                        <p>Made the restaurant's time zone a setting: every clock in the app reads through one module, and a device in another zone shows the restaurant's time and says so</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="14 of 18: Locked tables">
+                        <h4 class="hl-title">Locked tables</h4>
+                        <p>Gave staff control over locked tables: Unlock on the status card, Reshuffle that offers to unlock instead of overriding, and a Reassign that says why it can't</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="15 of 18: Fixes from service">
+                        <h4 class="hl-title">Fixes from service</h4>
+                        <p>Fixed five problems staff reported from service, each reproduced first (one from a production backup and its activity log): bookings the day&#39;s hours refuse are now listed, deposits appear in the day&#39;s notes, and a special day&#39;s hours lead the day summary</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="16 of 18: Guest tags">
+                        <h4 class="hl-title">Guest tags</h4>
+                        <p>Added guest and occasion tags that follow a guest from booking to booking, filter the list, and are erased with the customer</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="17 of 18: Touch &amp; access">
+                        <h4 class="hl-title">Touch &amp; access</h4>
+                        <p>Ran a touch and accessibility pass: 4.5:1 contrast on every button, 28px tap targets, larger text, a compact tablet layout, pull to refresh and undo on every move; opened the day summary with every note and tag in time order, and wrote a hover description for every control</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="18 of 18: Book again">
+                        <h4 class="hl-title">Book again</h4>
+                        <p>Put Book again one tap from wherever a finished visit is, and made the optimiser&#39;s priority lists drag-to-reorder</p>
+                      </li>
+                    </ol>
+                    <div class="hl-progress" aria-hidden="true"><i></i></div>
+                  </section>
                 </div>
                 <div class="gallery">
                   <button class="shot gallery-main" type="button" aria-label="Enlarge screenshot">
