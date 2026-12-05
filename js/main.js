@@ -183,6 +183,71 @@
     });
   });
 
+  /* ── Highlights carousel ──────────────────────────────────────────────────
+     The track is a horizontal scroll-snap list, so swiping works without
+     this. Here: ‹ › step one card, the count and progress bar follow the
+     card in view (read from scrollLeft, so a swipe updates them too), and
+     ←/→ step while the track has focus. */
+  document.querySelectorAll(".hl").forEach(function (hl) {
+    var track = hl.querySelector(".hl-track");
+    var slides = [].slice.call(hl.querySelectorAll(".hl-slide"));
+    var prev = hl.querySelector(".hl-prev");
+    var next = hl.querySelector(".hl-next");
+    var count = hl.querySelector(".hl-count");
+    var bar = hl.querySelector(".hl-progress");
+    var n = slides.length;
+    var shown = -1;
+    var targetLeft = null; // while ‹ › scrolls, intermediate positions don't repaint
+
+    function indexInView() {
+      var step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+      return Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / (step || 1))));
+    }
+
+    function paint(i) {
+      if (i === shown) return;
+      shown = i;
+      count.textContent = (i + 1) + " / " + n;
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+      bar.style.setProperty("--hl-p", ((i + 1) / n).toFixed(4));
+      slides.forEach(function (s, j) { s.setAttribute("aria-hidden", j === i ? "false" : "true"); });
+    }
+
+    function go(i) {
+      i = Math.max(0, Math.min(n - 1, i));
+      targetLeft = slides[i].offsetLeft - slides[0].offsetLeft;
+      track.scrollTo({ left: targetLeft, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      paint(i);
+    }
+
+    prev.addEventListener("click", function () { go(indexInView() - 1); });
+    next.addEventListener("click", function () { go(indexInView() + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(indexInView() - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); go(indexInView() + 1); }
+    });
+
+    var raf = 0;
+    // a swipe or wheel takes over from an unfinished ‹ › scroll
+    ["wheel", "touchstart", "pointerdown"].forEach(function (ev) {
+      track.addEventListener(ev, function () { targetLeft = null; }, { passive: true });
+    });
+    track.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        if (targetLeft !== null) {
+          if (Math.abs(track.scrollLeft - targetLeft) > 2) return;
+          targetLeft = null;
+        }
+        paint(indexInView());
+      });
+    }, { passive: true });
+
+    paint(0);
+  });
+
   /* ── Liquid-glass refraction (progressive enhancement) ────────────────────
      backdrop-filter: url(#frosted) — an SVG displacement-map lens — only
      renders in Chromium. Safari/Firefox parse it but paint nothing, which
