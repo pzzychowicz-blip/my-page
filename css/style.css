@@ -354,6 +354,8 @@ h2 {
 .project-copy > .hl { flex-grow: 1; display: flex; flex-direction: column; }
 .project-copy > .hl > .hl-track { flex-grow: 1; }
 .project .gallery > .project-links { margin-top: auto; padding-top: 28px; }
+/* no link under it: the picture strip takes the room instead */
+.project .gallery > .thumbs:last-child { flex-grow: 1; }
 
 .project.flip .project-copy { order: 2; }
 
@@ -546,7 +548,7 @@ h2 {
 
 .hl-next-list[hidden] { display: none; }
 
-.hl-next-list li { flex: 1; display: flex; max-height: 46px; }
+.hl-next-list li { flex: 1; display: flex; max-height: 64px; }
 
 .hl-next-list button {
   flex: 1;
@@ -786,6 +788,12 @@ h2 {
 }
 
 .thumb img { border-radius: 8px; width: 100%; height: auto; }
+
+/* A gallery with no link under it lets the strip fill the column, so its
+   pictures are larger too. */
+@media (min-width: 901px) {
+  .project .gallery > .thumbs:last-child .thumb { flex-basis: 158px; }
+}
 
 /* ── Lightbox ──────────────────────────────────────────────────────────────── */
 
