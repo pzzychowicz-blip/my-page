@@ -123,9 +123,9 @@
                     iterative refactoring.
                   </p>
                   <ul class="stats">
-                    <li>1,950+ commits</li>
+                    <li>2,050+ commits</li>
                     <li>25 tagged releases</li>
-                    <li>5,800+ tests + 310+ rules tests</li>
+                    <li>6,000+ tests + 310+ rules tests</li>
                     <li>React 19 · Vite</li>
                     <li>Firebase RTDB + Auth</li>
                     <li>Vercel CI/CD</li>
@@ -133,82 +133,94 @@
                   <section class="hl" aria-roledescription="carousel" aria-label="Highlights">
                     <div class="hl-head">
                       <span class="hl-eyebrow">Highlights</span>
-                      <span class="hl-count" aria-live="polite">1 / 18</span>
+                      <span class="hl-count" aria-live="polite">1 / 21</span>
                       <div class="hl-nav">
                         <button type="button" class="hl-btn hl-prev" aria-label="Previous highlight" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
                         <button type="button" class="hl-btn hl-next" aria-label="Next highlight"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
                       </div>
                     </div>
                     <ol class="hl-track" tabindex="0">
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="1 of 18: Data-loss fix">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="1 of 21: Data-loss fix">
                         <h4 class="hl-title">Data-loss fix</h4>
                         <p>Diagnosed two production data-loss incidents, traced them to last-writer-wins clock stamping, and shipped server-enforced compare-and-swap in Firebase security rules, verified by replaying the incident</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="2 of 18: PIN login">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="2 of 21: PIN login">
                         <h4 class="hl-title">PIN login</h4>
                         <p>Built PIN login for the shared restaurant tablet: each 4-digit unlock switches the real database sign-in, so every change is credited to the person who made it. Easy PINs are refused, wrong tries pause and then clear the PIN, the tablet locks itself when idle and at opening, the shift split, closing and the end of the day, a manager&#39;s PIN can approve one refused action, an admin can lock every tablet at once, and every sign-in is written to the activity log</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="3 of 18: Roles in the rules">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="3 of 21: Roles in the rules">
                         <h4 class="hl-title">Roles in the rules</h4>
                         <p>Designed staff / manager / admin roles with per-person capability overrides, enforced in Firebase security rules as well as in the UI, with a last-admin lockout guard</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="4 of 18: WhatsApp intake">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="4 of 21: WhatsApp intake">
                         <h4 class="hl-title">WhatsApp intake</h4>
                         <p>Shipped WhatsApp booking intake parsed by an LLM via serverless functions, with photos, voice notes and PDFs, a monthly cost counter, and the restaurant's WhatsApp Business app sharing the same number; behind an admin module switch, with the test simulator stripped from production builds; a moved booking drafts the guest's reply, the 24-hour reply window is shown in its last four hours, automatic drafts are capped per number, and a customer's words are never treated as instructions</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="5 of 18: Modular refactor">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="5 of 21: Modular refactor">
                         <h4 class="hl-title">Modular refactor</h4>
                         <p>Directed a multi-phase refactor from monolith to modular hooks and components</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="6 of 18: Seating rules">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="6 of 21: Seating rules">
                         <h4 class="hl-title">Seating rules</h4>
                         <p>Encoded operational constraints: table-clustering rules, per-cluster capacity, seating-displacement protection; then taught the optimiser to give each party in a swap only the tables it needs and to check every day ahead</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="7 of 18: Room as data">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="7 of 21: Room as data">
                         <h4 class="hl-title">Room as data</h4>
                         <p>Modelled the physical room as configurable data: a drag-and-drop floor-plan editor in centimetres, rendered as a live top-down Plan view with a scrubbable time ruler</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="8 of 18: Gift vouchers">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="8 of 21: Full screen">
+                        <h4 class="hl-title">Full screen</h4>
+                        <p>Gave every view a full-screen mode under one thin bar, so all 13 tables fit on the restaurant&#39;s tablet, with rows that size themselves or are set by hand</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="9 of 21: Gift vouchers">
                         <h4 class="hl-title">Gift vouchers</h4>
                         <p>Built a gift-voucher ledger: manual or generated codes that are never reused, partial redemptions, balances that follow the guest to their next booking, and reversals that leave a record</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="9 of 18: Schema gate">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="10 of 21: Schema gate">
                         <h4 class="hl-title">Schema gate</h4>
                         <p>Added a schema gate: a device still on an older version stops saving and asks to be refreshed, so it can't overwrite newer data</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="10 of 18: Activity log">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="11 of 21: Activity log">
                         <h4 class="hl-title">Activity log</h4>
                         <p>Added an admin activity log of every change, with no names stored in log text so a customer's data erasure also erases them from the log</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="11 of 18: Settings Undo">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="12 of 21: Settings Undo">
                         <h4 class="hl-title">Settings Undo</h4>
                         <p>Made every change in Settings undoable: one history for the whole dialog, a pill that names the step, and an undo that refuses, with the reason, when another device has changed that setting since</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="12 of 18: Crash trail">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="13 of 21: Crash trail">
                         <h4 class="hl-title">Crash trail</h4>
                         <p>Added crash reporting into the activity log: every uncaught error leaves one entry, admins see new crashes from the header, and a crash's stack can be rebuilt on demand</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="13 of 18: Time zone">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="14 of 21: Time zone">
                         <h4 class="hl-title">Time zone</h4>
                         <p>Made the restaurant's time zone a setting: every clock in the app reads through one module, and a device in another zone shows the restaurant's time and says so</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="14 of 18: Locked tables">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="15 of 21: Locked tables">
                         <h4 class="hl-title">Locked tables</h4>
                         <p>Gave staff control over locked tables: Unlock on the status card, Reshuffle that offers to unlock instead of overriding, and a Reassign that says why it can't</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="15 of 18: Fixes from service">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="16 of 21: Fixes from service">
                         <h4 class="hl-title">Fixes from service</h4>
                         <p>Fixed five problems staff reported from service, each reproduced first (one from a production backup and its activity log): bookings the day&#39;s hours refuse are now listed, deposits appear in the day&#39;s notes, and a special day&#39;s hours lead the day summary</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="16 of 18: Guest tags">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="17 of 21: Guest tags">
                         <h4 class="hl-title">Guest tags</h4>
                         <p>Added guest and occasion tags that follow a guest from booking to booking, filter the list, and are erased with the customer</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="17 of 18: Touch &amp; access">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="18 of 21: Touch &amp; access">
                         <h4 class="hl-title">Touch &amp; access</h4>
                         <p>Ran a touch and accessibility pass: 4.5:1 contrast on every button, 28px tap targets, larger text, a compact tablet layout, pull to refresh and undo on every move; opened the day summary with every note and tag in time order, and wrote a hover description for every control</p>
                       </li>
-                      <li class="hl-slide" aria-roledescription="slide" aria-label="18 of 18: Book again">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="19 of 21: Inbox as a window">
+                        <h4 class="hl-title">Inbox as a window</h4>
+                        <p>Turned the WhatsApp inbox into a window that staff size and move by mouse or finger</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="20 of 21: Waits that show">
+                        <h4 class="hl-title">Waits that show</h4>
+                        <p>Reload and Reconnect now show they were pressed, and say when nothing came back</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="21 of 21: Book again">
                         <h4 class="hl-title">Book again</h4>
                         <p>Put Book again one tap from wherever a finished visit is, and made the optimiser&#39;s priority lists drag-to-reorder</p>
                       </li>
@@ -237,7 +249,7 @@
                   </button>
                   <div class="gallery-caption">
                     <span class="cap-label">Timeline · the day's service at a glance</span>
-                    <span class="cap-count">1 / 92</span>
+                    <span class="cap-count">1 / 104</span>
                   </div>
                   <div class="thumbs">
                     <button type="button" class="thumb is-active"
@@ -248,6 +260,15 @@
                       aria-label="Timeline · the day's service at a glance">
                       <img class="light-only" src="assets/bk-timeline-light.webp" alt="" width="1440" height="953" loading="lazy" />
                       <img class="dark-only" src="assets/bk-timeline-dark.webp" alt="" width="1440" height="953" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-full-timeline-light.webp"
+                      data-dark="assets/bk-full-timeline-dark.webp"
+                      data-label="Full screen · all 13 tables under one thin bar"
+                      data-alt="The Timeline filling the screen on a packed Saturday: the header is gone, and one thin bar holds the date, zoom, row height set to Fit, notices, WhatsApp, the view, Walk-in and + New, above all 13 tables with every booking's start time"
+                      aria-label="Full screen · all 13 tables under one thin bar">
+                      <img class="light-only" src="assets/bk-full-timeline-light.webp" alt="" width="1440" height="860" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-full-timeline-dark.webp" alt="" width="1440" height="860" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-flags-legend-light.webp"
@@ -266,6 +287,15 @@
                       aria-label="Turnaround · the table held between sittings">
                       <img class="light-only" src="assets/bk-turnaround-light.webp" alt="" width="1440" height="732" loading="lazy" />
                       <img class="dark-only" src="assets/bk-turnaround-dark.webp" alt="" width="1440" height="732" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-rows-light.webp"
+                      data-dark="assets/bk-rows-dark.webp"
+                      data-label="Row height by hand · drag the edge of the table column"
+                      data-alt="Christmas Eve's lunch with its rows dragged down to 32px by the lower edge of the table column, the handle lit blue; the buttons above read minus, 32px, plus, and every booking keeps its start time"
+                      aria-label="Row height by hand · drag the edge of the table column">
+                      <img class="light-only" src="assets/bk-rows-light.webp" alt="" width="1440" height="596" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-rows-dark.webp" alt="" width="1440" height="596" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-clash-light.webp"
@@ -307,10 +337,10 @@
                       data-light="assets/bk-reassign-light.webp"
                       data-dark="assets/bk-reassign-dark.webp"
                       data-label="Reassign refused · and the reason why"
-                      data-alt="The notification strip open on Overlap warnings: Ariadna Puig, still seated, overstaying into Yara Domínguez&#39;s 21:30 on table 1, with a Reassign Yara Domínguez button and the running-late parties below; a toast over the timeline reads No alternative tables available for Yara Domínguez at 21:30, and Yara is also drawn in the Unplaced row"
+                      data-alt="The notification strip open on Overlap warnings: Ariadna Puig, still seated, overstaying into Yara Domínguez&#39;s 21:30 on table 1, with a Reassign Yara Domínguez button and the running-late parties below; a toast over the timeline reads No alternative tables available for Yara Domínguez at 21:30"
                       aria-label="Reassign refused · and the reason why">
-                      <img class="light-only" src="assets/bk-reassign-light.webp" alt="" width="1440" height="670" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-reassign-dark.webp" alt="" width="1440" height="670" loading="lazy" />
+                      <img class="light-only" src="assets/bk-reassign-light.webp" alt="" width="1440" height="679" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-reassign-dark.webp" alt="" width="1440" height="679" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-presence-light.webp"
@@ -331,6 +361,15 @@
                       <img class="dark-only" src="assets/bk-parked-dark.webp" alt="" width="1440" height="381" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
+                      data-light="assets/bk-full-parked-light.webp"
+                      data-dark="assets/bk-full-parked-dark.webp"
+                      data-label="Full screen · a failed save opens the notices by itself"
+                      data-alt="The full-screen Timeline with the notices open on their own: Couldn't save, Javier Molina, 21:45, not saved and undone, with Discard and Retry, above the running-late party and the waitlist, and all 13 tables below"
+                      aria-label="Full screen · a failed save opens the notices by itself">
+                      <img class="light-only" src="assets/bk-full-parked-light.webp" alt="" width="1440" height="940" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-full-parked-dark.webp" alt="" width="1440" height="940" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
                       data-light="assets/bk-refresh-light.webp"
                       data-dark="assets/bk-refresh-dark.webp"
                       data-label="Out-of-date device · a newer version stops it saving"
@@ -340,13 +379,22 @@
                       <img class="dark-only" src="assets/bk-refresh-dark.webp" alt="" width="880" height="507" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
+                      data-light="assets/bk-reload-light.webp"
+                      data-dark="assets/bk-reload-dark.webp"
+                      data-label="Reload that shows · asking the server again, in place"
+                      data-alt="Couldn't load bookings: the app can't reach the server, the Reload button has turned into Reloading bookings… with a pulsing dot, and a toast over the empty timeline says the same"
+                      aria-label="Reload that shows · asking the server again, in place">
+                      <img class="light-only" src="assets/bk-reload-light.webp" alt="" width="1440" height="400" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-reload-dark.webp" alt="" width="1440" height="400" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
                       data-light="assets/bk-plan-light.webp"
                       data-dark="assets/bk-plan-dark.webp"
                       data-label="Plan view · the room at any minute, and how long each table stays free"
                       data-alt="Top-down floor plan at 20:30 with tables coloured by status, seated in green, confirmed in orange and pending in yellow; free tables 7 and 8 read until 21:00, outlined in dashed amber where the gap is too short for a walk-in; a time ruler above shows where the rush falls, with walls and a door drawn to scale"
                       aria-label="Plan view · the room at any minute, and how long each table stays free">
-                      <img class="light-only" src="assets/bk-plan-light.webp" alt="" width="1440" height="1452" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-plan-dark.webp" alt="" width="1440" height="1452" loading="lazy" />
+                      <img class="light-only" src="assets/bk-plan-light.webp" alt="" width="1440" height="1460" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-plan-dark.webp" alt="" width="1440" height="1460" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-drag-light.webp"
@@ -487,10 +535,19 @@
                       data-light="assets/bk-tablet-light.webp"
                       data-dark="assets/bk-tablet-dark.webp"
                       data-label="Tablet layout · compact on a short screen"
-                      data-alt="The app on a tablet in landscape: the header folded into two rows, with Follow and zoom first, then Timeline, List and Plan, above the evening's grid with every booking's start time"
+                      data-alt="The app on a tablet in landscape: the header folded into two rows, with Follow, zoom and the full-screen button beside Timeline, List and Plan, above the evening's grid with every booking's start time"
                       aria-label="Tablet layout · compact on a short screen">
                       <img class="light-only" src="assets/bk-tablet-light.webp" alt="" width="1440" height="731" loading="lazy" />
                       <img class="dark-only" src="assets/bk-tablet-dark.webp" alt="" width="1440" height="731" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-phone-full-light.webp"
+                      data-dark="assets/bk-phone-full-dark.webp"
+                      data-label="On a phone · the Timeline in full screen"
+                      data-alt="The Timeline in full screen on a phone: the date and the way out on the first line, zoom and row height under it, and the evening's bookings with their start times"
+                      aria-label="On a phone · the Timeline in full screen">
+                      <img class="light-only" src="assets/bk-phone-full-light.webp" alt="" width="585" height="1266" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-phone-full-dark.webp" alt="" width="585" height="1266" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-print-light.webp"
@@ -498,8 +555,8 @@
                       data-label="Print · a day sheet, the timeline, or both"
                       data-alt="The Print dialog with Day sheet, Timeline and Both, Both picked (the list first, then the grid on its own page), and steppers for the hours the printed timeline covers, 13:00 to 00:00"
                       aria-label="Print · a day sheet, the timeline, or both">
-                      <img class="light-only" src="assets/bk-print-light.webp" alt="" width="676" height="486" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-print-dark.webp" alt="" width="676" height="486" loading="lazy" />
+                      <img class="light-only" src="assets/bk-print-light.webp" alt="" width="820" height="637" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-print-dark.webp" alt="" width="820" height="637" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-week-light.webp"
@@ -507,17 +564,17 @@
                       data-label="Week summary · covers per day"
                       data-alt="Week summary panel showing covers and booking counts per day, with today highlighted"
                       aria-label="Week summary · covers per day">
-                      <img class="light-only" src="assets/bk-week-light.webp" alt="" width="652" height="699" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-week-dark.webp" alt="" width="652" height="699" loading="lazy" />
+                      <img class="light-only" src="assets/bk-week-light.webp" alt="" width="652" height="706" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-week-dark.webp" alt="" width="652" height="706" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-stats-light.webp"
                       data-dark="assets/bk-stats-dark.webp"
                       data-label="Stats · table-turn analytics over a month"
-                      data-alt="Analytics for November 2026: covers, bookings, average party, covers per day and no-shows, plus busiest-hours and per-table usage bar charts"
+                      data-alt="Analytics for December 2026: covers, bookings, average party, covers per day and no-shows, plus busiest-hours and per-table usage bar charts"
                       aria-label="Stats · table-turn analytics over a month">
-                      <img class="light-only" src="assets/bk-stats-light.webp" alt="" width="652" height="797" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-stats-dark.webp" alt="" width="652" height="797" loading="lazy" />
+                      <img class="light-only" src="assets/bk-stats-light.webp" alt="" width="652" height="823" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-stats-dark.webp" alt="" width="652" height="823" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-list-light.webp"
@@ -532,7 +589,7 @@
                       data-light="assets/bk-split-light.webp"
                       data-dark="assets/bk-split-dark.webp"
                       data-label="Split View · two views at once, side by side"
-                      data-alt="Split View with the booking list and the top-down floor plan side by side in two independently scrolling panes, corner brackets marking the focused pane and a draggable divider between them"
+                      data-alt="Split View with the booking list and the top-down floor plan side by side in two independently scrolling panes, corner brackets marking the focused pane, a draggable divider between them, and one full-screen button for both"
                       aria-label="Split View · two views at once, side by side">
                       <img class="light-only" src="assets/bk-split-light.webp" alt="" width="1440" height="1180" loading="lazy" />
                       <img class="dark-only" src="assets/bk-split-dark.webp" alt="" width="1440" height="1180" loading="lazy" />
@@ -556,13 +613,31 @@
                       <img class="dark-only" src="assets/bk-split-narrow-dark.webp" alt="" width="1440" height="1702" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
+                      data-light="assets/bk-full-split-light.webp"
+                      data-dark="assets/bk-full-split-dark.webp"
+                      data-label="Full-screen split · two views, changed from one menu"
+                      data-alt="Timeline over Plan in full screen, the view menu open on the bar with Timeline and Plan ticked, then Swap sides, Side by side (dimmed, there is no room) and Close split"
+                      aria-label="Full-screen split · two views, changed from one menu">
+                      <img class="light-only" src="assets/bk-full-split-light.webp" alt="" width="1440" height="1200" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-full-split-dark.webp" alt="" width="1440" height="1200" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
                       data-light="assets/bk-edit-light.webp"
                       data-dark="assets/bk-edit-dark.webp"
                       data-label="Booking editor · status, tables, tags and occasion"
-                      data-alt="Edit booking for Lucía García, a regular with 8 past visits: date, time, seating, guests, duration, tables, status buttons, notes, guest tags with Allergy ticked, occasion with Birthday ticked, a deposit and a gift-voucher field"
+                      data-alt="Edit booking for Lucía García, a regular with 8 past visits: date, time, seating, guests, duration, tables, status buttons, notes, guest tags with Allergy ticked, occasion with Birthday ticked and a deposit, above a ⋯ menu, Back and Save booking"
                       aria-label="Booking editor · status, tables, tags and occasion">
                       <img class="light-only" src="assets/bk-edit-light.webp" alt="" width="660" height="1160" loading="lazy" />
                       <img class="dark-only" src="assets/bk-edit-dark.webp" alt="" width="660" height="1160" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-form-menu-light.webp"
+                      data-dark="assets/bk-form-menu-dark.webp"
+                      data-label="More actions · History and Delete in one menu"
+                      data-alt="The foot of the booking form with its ⋯ menu open upward: History, with its count, and Delete booking in red, beside Back and Save booking"
+                      aria-label="More actions · History and Delete in one menu">
+                      <img class="light-only" src="assets/bk-form-menu-light.webp" alt="" width="636" height="386" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-form-menu-dark.webp" alt="" width="636" height="386" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-redeem-light.webp"
@@ -570,8 +645,8 @@
                       data-label="Gift voucher · redeemed when the visit is completed"
                       data-alt="Voucher prompt on completing Laura Vidal's booking: voucher 5C7Z-WJ3P with 47.7 € left, the amount field holding the whole balance, and Complete without using it or Redeem &amp; complete"
                       aria-label="Gift voucher · redeemed when the visit is completed">
-                      <img class="light-only" src="assets/bk-redeem-light.webp" alt="" width="668" height="445" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-redeem-dark.webp" alt="" width="668" height="445" loading="lazy" />
+                      <img class="light-only" src="assets/bk-redeem-light.webp" alt="" width="668" height="452" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-redeem-dark.webp" alt="" width="668" height="452" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-carry-light.webp"
@@ -619,6 +694,24 @@
                       <img class="dark-only" src="assets/bk-new-dark.webp" alt="" width="660" height="1160" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
+                      data-light="assets/bk-past-visits-light.webp"
+                      data-dark="assets/bk-past-visits-dark.webp"
+                      data-label="Past visits · a returning guest's last five, and the rest"
+                      data-alt="Lucía García's booking with her Regular · 8 past visits chip opened: the last five visits with date, time and party, then + 3 earlier"
+                      aria-label="Past visits · a returning guest's last five, and the rest">
+                      <img class="light-only" src="assets/bk-past-visits-light.webp" alt="" width="636" height="458" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-past-visits-dark.webp" alt="" width="636" height="458" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-guest-card-light.webp"
+                      data-dark="assets/bk-guest-card-dark.webp"
+                      data-label="Guest's card · opened over the booking, which waits underneath"
+                      data-alt="Settings on the Customers tab, opened from a booking and already searched for the guest: Lucía García's card with her tags, Allergy ticked, and her nine bookings"
+                      aria-label="Guest's card · opened over the booking, which waits underneath">
+                      <img class="light-only" src="assets/bk-guest-card-light.webp" alt="" width="880" height="1070" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-guest-card-dark.webp" alt="" width="880" height="1070" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
                       data-light="assets/bk-again-form-light.webp"
                       data-dark="assets/bk-again-form-dark.webp"
                       data-label="Book again · a returning guest, the date left to set"
@@ -642,8 +735,8 @@
                       data-label="Phone country · a searchable code picker"
                       data-alt="A new booking for Emma Clarke with the phone's country picker open: a search box for a country or code, and pinned countries with their codes, Spain +34 first, then the United Kingdom, Germany, France, Italy and the Netherlands"
                       aria-label="Phone country · a searchable code picker">
-                      <img class="light-only" src="assets/bk-country-light.webp" alt="" width="644" height="560" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-country-dark.webp" alt="" width="644" height="560" loading="lazy" />
+                      <img class="light-only" src="assets/bk-country-light.webp" alt="" width="644" height="565" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-country-dark.webp" alt="" width="644" height="565" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-country-refusal-light.webp"
@@ -669,35 +762,35 @@
                       data-label="Returning guest · their part-used voucher suggested"
                       data-alt="The gift-voucher field of a new booking suggesting voucher QFB9-TX36 with 65 € left, flagged last visit not recorded, with an Attach button above the field for typing a number"
                       aria-label="Returning guest · their part-used voucher suggested">
-                      <img class="light-only" src="assets/bk-suggest-light.webp" alt="" width="602" height="461" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-suggest-dark.webp" alt="" width="602" height="461" loading="lazy" />
+                      <img class="light-only" src="assets/bk-suggest-light.webp" alt="" width="602" height="509" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-suggest-dark.webp" alt="" width="602" height="509" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-dupphone-light.webp"
                       data-dark="assets/bk-dupphone-dark.webp"
                       data-label="Double-booking warning · same phone, overlapping time"
-                      data-alt="A booking form showing an amber advisory that this phone number already has an overlapping booking tonight, listing its time range, party size and table"
+                      data-alt="The top of a new booking for Marco Rossi with an amber advisory that this phone already has an overlapping booking on Wed 23.12, listing its time range, party size and table"
                       aria-label="Double-booking warning · same phone, overlapping time">
-                      <img class="light-only" src="assets/bk-dupphone-light.webp" alt="" width="640" height="1067" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-dupphone-dark.webp" alt="" width="640" height="1067" loading="lazy" />
+                      <img class="light-only" src="assets/bk-dupphone-light.webp" alt="" width="640" height="298" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-dupphone-dark.webp" alt="" width="640" height="298" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-search-light.webp"
                       data-dark="assets/bk-search-dark.webp"
                       data-label="Search · find any booking across every date"
-                      data-alt="Find a booking searched by part of a phone number, 600: eleven bookings across dates, from September to Wed 30.12, each with its date, time, name, party, phone and status"
+                      data-alt="Find a booking searched by part of a phone number, 600: eleven bookings across dates, from October to Wed 30.12, each with its date, time, name, party, phone and status"
                       aria-label="Search · find any booking across every date">
-                      <img class="light-only" src="assets/bk-search-light.webp" alt="" width="800" height="835" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-search-dark.webp" alt="" width="800" height="835" loading="lazy" />
+                      <img class="light-only" src="assets/bk-search-light.webp" alt="" width="800" height="842" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-search-dark.webp" alt="" width="800" height="842" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-search-again-light.webp"
                       data-dark="assets/bk-search-again-dark.webp"
                       data-label="Book again in Search · every finished visit, one tap"
-                      data-alt="Find a booking for &quot;garcía&quot;: Lucía García's upcoming visit and nine completed ones, each finished visit with a green Book again"
+                      data-alt="Find a booking for &quot;garcía&quot;: Lucía García's upcoming visit and eight completed ones, each finished visit with a green Book again"
                       aria-label="Book again in Search · every finished visit, one tap">
-                      <img class="light-only" src="assets/bk-search-again-light.webp" alt="" width="800" height="835" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-search-again-dark.webp" alt="" width="800" height="835" loading="lazy" />
+                      <img class="light-only" src="assets/bk-search-again-light.webp" alt="" width="800" height="746" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-search-again-dark.webp" alt="" width="800" height="746" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-waitlist-light.webp"
@@ -705,8 +798,8 @@
                       data-label="Waitlist · flags when a table frees up"
                       data-alt="Waitlist panel with waiting parties, each showing a green chip when a table currently fits them"
                       aria-label="Waitlist · flags when a table frees up">
-                      <img class="light-only" src="assets/bk-waitlist-light.webp" alt="" width="660" height="452" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-waitlist-dark.webp" alt="" width="660" height="452" loading="lazy" />
+                      <img class="light-only" src="assets/bk-waitlist-light.webp" alt="" width="660" height="457" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-waitlist-dark.webp" alt="" width="660" height="457" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-ghost-light.webp"
@@ -721,10 +814,10 @@
                       data-light="assets/bk-assign-light.webp"
                       data-dark="assets/bk-assign-dark.webp"
                       data-label="Manual table assignment · clusters and capacity math"
-                      data-alt="Manual table assignment modal showing table clusters with combined capacities"
+                      data-alt="Manual table assignment for Laura Vidal, 2 guests: the selected table and its capacity pinned on top, a Swap busy switch, and the table clusters in two columns with their combined capacities"
                       aria-label="Manual table assignment · clusters and capacity math">
-                      <img class="light-only" src="assets/bk-assign-light.webp" alt="" width="660" height="1021" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-assign-dark.webp" alt="" width="660" height="1021" loading="lazy" />
+                      <img class="light-only" src="assets/bk-assign-light.webp" alt="" width="660" height="710" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-assign-dark.webp" alt="" width="660" height="710" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-walkin-light.webp"
@@ -732,8 +825,8 @@
                       data-label="Walk-in · seat a party in seconds"
                       data-alt="Walk-in form for 2 at 20:30: a table picker grouped by cluster with each busy table marked busy in red, tables 10, 11 and 12 free, and a warning that the kitchen may be busy"
                       aria-label="Walk-in · seat a party in seconds">
-                      <img class="light-only" src="assets/bk-walkin-light.webp" alt="" width="660" height="1088" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-walkin-dark.webp" alt="" width="660" height="1088" loading="lazy" />
+                      <img class="light-only" src="assets/bk-walkin-light.webp" alt="" width="660" height="987" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-walkin-dark.webp" alt="" width="660" height="987" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-block-light.webp"
@@ -775,10 +868,19 @@
                       data-light="assets/bk-settings-app-light.webp"
                       data-dark="assets/bk-settings-app-dark.webp"
                       data-label="App settings · dark mode, width, motion, offline"
-                      data-alt="The App settings tab: automatic dark mode, dark mode, app width with Fit to screen, reduce animations, work offline, plan zoom and pan, table availability, lock navigation and split view, then a Timeline group for this device: larger text, tinted indoor tables, tap an empty cell to book, vibrate on drag, drag hold (Short, Normal or Long) and the zoom defaults; headed &quot;Settings follow your account on every device, except where noted&quot;"
+                      data-alt="The App settings tab: automatic dark mode, dark mode, Fit width, Fit height with its own switches for the Timeline, the Plan and the List and a smallest row, reduce animations, work offline, plan zoom and pan, table availability, lock navigation and split view, then a Timeline group for this device: larger text, tinted indoor tables, tap an empty cell to book, vibrate on drag, drag hold (Short, Normal or Long) and the zoom defaults"
                       aria-label="App settings · dark mode, width, motion, offline">
-                      <img class="light-only" src="assets/bk-settings-app-light.webp" alt="" width="872" height="1403" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-settings-app-dark.webp" alt="" width="872" height="1403" loading="lazy" />
+                      <img class="light-only" src="assets/bk-settings-app-light.webp" alt="" width="872" height="1721" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-settings-app-dark.webp" alt="" width="872" height="1721" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-fit-settings-light.webp"
+                      data-dark="assets/bk-fit-settings-dark.webp"
+                      data-label="Fit to the screen · width, height and the smallest row"
+                      data-alt="Close-up of the App settings: Fit width on, Fit height on with its own switches for the Timeline, the Plan and the List, and a Smallest row stepper at 32 px"
+                      aria-label="Fit to the screen · width, height and the smallest row">
+                      <img class="light-only" src="assets/bk-fit-settings-light.webp" alt="" width="800" height="378" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-fit-settings-dark.webp" alt="" width="800" height="378" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-largetext-light.webp"
@@ -795,8 +897,8 @@
                       data-label="Layout settings · tables, combos, priorities, pick rules"
                       data-alt="Layout settings: 13 tables with 28 seats, 40 combos, table priority rules, a Tables picked together rule (tables 10 and 13 only when 11 and 12 are picked too), the floor plan and the kitchen load limit"
                       aria-label="Layout settings · tables, combos, priorities, pick rules">
-                      <img class="light-only" src="assets/bk-settings-layout-light.webp" alt="" width="872" height="908" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-settings-layout-dark.webp" alt="" width="872" height="908" loading="lazy" />
+                      <img class="light-only" src="assets/bk-settings-layout-light.webp" alt="" width="872" height="911" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-settings-layout-dark.webp" alt="" width="872" height="911" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-reorder-light.webp"
@@ -813,8 +915,8 @@
                       data-label="Floor-plan editor · arrange the room in centimetres"
                       data-alt="Floor-plan editor with a Select-move, add-wall and add-door toolbar, a centimetre grid of draggable tables, a door and walls, and room width and height steppers"
                       aria-label="Floor-plan editor · arrange the room in centimetres">
-                      <img class="light-only" src="assets/bk-floorplan-light.webp" alt="" width="806" height="1131" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-floorplan-dark.webp" alt="" width="806" height="1131" loading="lazy" />
+                      <img class="light-only" src="assets/bk-floorplan-light.webp" alt="" width="806" height="1128" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-floorplan-dark.webp" alt="" width="806" height="1128" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-settings-undo-light.webp"
@@ -840,8 +942,8 @@
                       data-label="Recurring staff reminders"
                       data-alt="Reminders settings tab with recurring weekly staff reminders"
                       aria-label="Recurring staff reminders">
-                      <img class="light-only" src="assets/bk-settings-reminders-light.webp" alt="" width="872" height="677" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-settings-reminders-dark.webp" alt="" width="872" height="677" loading="lazy" />
+                      <img class="light-only" src="assets/bk-settings-reminders-light.webp" alt="" width="872" height="680" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-settings-reminders-dark.webp" alt="" width="872" height="680" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-settings-shortcuts-light.webp"
@@ -849,8 +951,8 @@
                       data-label="Keyboard shortcuts · the whole app without a mouse"
                       data-alt="Keyboard shortcuts cheatsheet"
                       aria-label="Keyboard shortcuts · the whole app without a mouse">
-                      <img class="light-only" src="assets/bk-settings-shortcuts-light.webp" alt="" width="872" height="1062" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-settings-shortcuts-dark.webp" alt="" width="872" height="1062" loading="lazy" />
+                      <img class="light-only" src="assets/bk-settings-shortcuts-light.webp" alt="" width="872" height="1620" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-settings-shortcuts-dark.webp" alt="" width="872" height="1620" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-settings-customers-light.webp"
@@ -865,10 +967,10 @@
                       data-light="assets/bk-settings-vouchers-light.webp"
                       data-dark="assets/bk-settings-vouchers-dark.webp"
                       data-label="Vouchers · issued, part-used, spent and void"
-                      data-alt="The voucher list with 30 vouchers and 677.4 € outstanding, filtered to Open, with rows showing the amount issued, the expiry date, open or spent, and what's left; one voucher is unfolded to show its redemption, a reversal and Void voucher"
+                      data-alt="The voucher list with 32 vouchers and 677.4 € outstanding, filtered to Open, with rows showing the amount issued, the expiry date, open or spent, and what's left; one voucher is unfolded to show its redemption, a reversal and Void voucher"
                       aria-label="Vouchers · issued, part-used, spent and void">
-                      <img class="light-only" src="assets/bk-settings-vouchers-light.webp" alt="" width="806" height="826" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-settings-vouchers-dark.webp" alt="" width="806" height="826" loading="lazy" />
+                      <img class="light-only" src="assets/bk-settings-vouchers-light.webp" alt="" width="806" height="803" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-settings-vouchers-dark.webp" alt="" width="806" height="803" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-settings-admin-light.webp"
@@ -885,8 +987,8 @@
                       data-label="Module switch · warns before hiding open vouchers"
                       data-alt="The Modules section after switching gift vouchers off: a warning that 13 vouchers worth 677.4 € are still open, with Turn Gift vouchers off anyway and Keep it on"
                       aria-label="Module switch · warns before hiding open vouchers">
-                      <img class="light-only" src="assets/bk-modules-light.webp" alt="" width="806" height="329" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-modules-dark.webp" alt="" width="806" height="329" loading="lazy" />
+                      <img class="light-only" src="assets/bk-modules-light.webp" alt="" width="806" height="337" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-modules-dark.webp" alt="" width="806" height="337" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-capabilities-light.webp"
@@ -894,8 +996,8 @@
                       data-label="Capabilities · per-person permissions on top of a level"
                       data-alt="Capabilities editor with four people listed (Patryk and Ana as Admin, Marta as Manager and Rubén as Staff); for each capability it compares Staff, Manager and Admin, Rubén's own column is editable, and rules the server enforces are marked enforced"
                       aria-label="Capabilities · per-person permissions on top of a level">
-                      <img class="light-only" src="assets/bk-capabilities-light.webp" alt="" width="652" height="1293" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-capabilities-dark.webp" alt="" width="652" height="1293" loading="lazy" />
+                      <img class="light-only" src="assets/bk-capabilities-light.webp" alt="" width="652" height="1300" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-capabilities-dark.webp" alt="" width="652" height="1300" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-pin-settings-light.webp"
@@ -912,8 +1014,8 @@
                       data-label="Automatic locks · and Lock all PIN devices"
                       data-alt="The connected PIN devices with Lock all PIN devices, and the switches that lock a tablet by itself: when not in use for 10 minutes, at opening, at the shift change, at closing, at the end of the day, when the app starts"
                       aria-label="Automatic locks · and Lock all PIN devices">
-                      <img class="light-only" src="assets/bk-pin-locks-light.webp" alt="" width="748" height="537" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-pin-locks-dark.webp" alt="" width="748" height="537" loading="lazy" />
+                      <img class="light-only" src="assets/bk-pin-locks-light.webp" alt="" width="748" height="541" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-pin-locks-dark.webp" alt="" width="748" height="541" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-pin-lock-light.webp"
@@ -966,8 +1068,8 @@
                       data-label="Sign-in log · every unlock, lock and pause"
                       data-alt="The Activity log on its Sign-in chip: PIN login turned on for the Bar tablet, unlocks with a PIN, a lock by hand, Lock all PIN devices and a lock set from Settings marked Automatic, above older unlocks on other devices"
                       aria-label="Sign-in log · every unlock, lock and pause">
-                      <img class="light-only" src="assets/bk-signin-log-light.webp" alt="" width="652" height="589" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-signin-log-dark.webp" alt="" width="652" height="589" loading="lazy" />
+                      <img class="light-only" src="assets/bk-signin-log-light.webp" alt="" width="652" height="582" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-signin-log-dark.webp" alt="" width="652" height="582" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-crash-light.webp"
@@ -984,17 +1086,35 @@
                       data-label="WhatsApp settings · archiving, message costs, the Business app"
                       data-alt="The WhatsApp settings tab: a switch that archives a conversation once its linked booking is completed, an Auto-reply switch for a new customer&#39;s first message (off), the messages delivered and their cost for December so far and November, and the Business app connection, not connected yet, with Connect the Business app"
                       aria-label="WhatsApp settings · archiving, message costs, the Business app">
-                      <img class="light-only" src="assets/bk-settings-whatsapp-light.webp" alt="" width="872" height="1038" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-settings-whatsapp-dark.webp" alt="" width="872" height="1038" loading="lazy" />
+                      <img class="light-only" src="assets/bk-settings-whatsapp-light.webp" alt="" width="872" height="1041" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-settings-whatsapp-dark.webp" alt="" width="872" height="1041" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-whatsapp-light.webp"
                       data-dark="assets/bk-whatsapp-dark.webp"
                       data-label="WhatsApp inbox · LLM-parsed booking intake"
-                      data-alt="The WhatsApp inbox open on a change request: Sofía García's booking, confirmed for Tue 08.12 at 20:30 for 4 on tables 6 and 7, and Customer is requesting changes · Requested: Anniversary, with Apply changes and Mark as handled; the list holds nine threads with unread dots, among them new bookings, a cancellation, a question and a saved contact"
+                      data-alt="The WhatsApp inbox open on a change request: Sofía García's booking, confirmed for Mon 28.12 at 20:30 for 4 on tables 6 and 7, and Customer is requesting changes · Requested: Anniversary, with Apply changes and Mark as handled; the list holds nine threads with unread dots, among them new bookings, a cancellation, a question and a saved contact"
                       aria-label="WhatsApp inbox · LLM-parsed booking intake">
                       <img class="light-only" src="assets/bk-whatsapp-light.webp" alt="" width="1440" height="1000" loading="lazy" />
                       <img class="dark-only" src="assets/bk-whatsapp-dark.webp" alt="" width="1440" height="1000" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-inbox-window-light.webp"
+                      data-dark="assets/bk-inbox-window-dark.webp"
+                      data-label="Inbox as a window · sized and moved over the Timeline"
+                      data-alt="The WhatsApp inbox sized down and moved to the right of the screen, the dimmed Timeline round it: nine chats beside an open request for 2 on Thursday, sobre las nueve más o menos, drafted as 2 guests · Thu 24.12 · 21:00 and rated Check carefully, because the time is approximate"
+                      aria-label="Inbox as a window · sized and moved over the Timeline">
+                      <img class="light-only" src="assets/bk-inbox-window-light.webp" alt="" width="1440" height="900" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-inbox-window-dark.webp" alt="" width="1440" height="900" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-inbox-narrow-light.webp"
+                      data-dark="assets/bk-inbox-narrow-dark.webp"
+                      data-label="Inbox at a phone's width · one pane at a time"
+                      data-alt="The same inbox window at a phone's width: one chat at a time, with a back button to the list, open on a guest asking whether dogs are allowed on the terrace"
+                      aria-label="Inbox at a phone's width · one pane at a time">
+                      <img class="light-only" src="assets/bk-inbox-narrow-light.webp" alt="" width="540" height="620" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-inbox-narrow-dark.webp" alt="" width="540" height="620" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-wa-menu-light.webp"
@@ -1009,16 +1129,16 @@
                       data-light="assets/bk-wa-draft-light.webp"
                       data-dark="assets/bk-wa-draft-dark.webp"
                       data-label="WhatsApp draft · name, party, date, time and occasion from one message"
-                      data-alt="The draft parsed from a Spanish WhatsApp message: Lucía · 6 guests · Sat 05.12 · 21:00 · Birthday, rated Looks right, with a warning that the kitchen may be busy at 21:00"
+                      data-alt="The draft parsed from a Spanish WhatsApp message: Lucía · 6 guests · Sat 26.12 · 21:00 · Birthday, rated Looks right; No tables for 6 at 21:00, with the times that do fit (19:00, 19:15, 19:30 and 19:45), Add to waitlist and Suggest these"
                       aria-label="WhatsApp draft · name, party, date, time and occasion from one message">
-                      <img class="light-only" src="assets/bk-wa-draft-light.webp" alt="" width="879" height="207" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-wa-draft-dark.webp" alt="" width="879" height="207" loading="lazy" />
+                      <img class="light-only" src="assets/bk-wa-draft-light.webp" alt="" width="879" height="287" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-wa-draft-dark.webp" alt="" width="879" height="287" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-wa-window-light.webp"
                       data-dark="assets/bk-wa-window-dark.webp"
                       data-label="24-hour window · the time left to reply"
-                      data-alt="A German guest's request for 4 on Saturday at 8pm, one gluten-free, under the thread's header, which carries an amber Window: 2h 48m left chip"
+                      data-alt="A German guest's request for 4 on Saturday at 8pm, one gluten-free, under the thread's header, which carries an amber Window: 2h 49m left chip"
                       aria-label="24-hour window · the time left to reply">
                       <img class="light-only" src="assets/bk-wa-window-light.webp" alt="" width="879" height="381" loading="lazy" />
                       <img class="dark-only" src="assets/bk-wa-window-dark.webp" alt="" width="879" height="381" loading="lazy" />
@@ -1027,7 +1147,7 @@
                       data-light="assets/bk-refusal-light.webp"
                       data-dark="assets/bk-refusal-dark.webp"
                       data-label="Refused · a level that can't take bookings"
-                      data-alt="An English WhatsApp request for 2 tomorrow at 8pm, drafted as 2 guests · Sat 05.12 · 20:00 with the kitchen maybe busy and 19:15, 19:30, 19:45 and 20:15 offered; Accept &amp; open was refused, and a pill over the chat reads You don't have permission to take bookings"
+                      data-alt="An English WhatsApp request for 2 tomorrow at 8pm, drafted as 2 guests · Thu 24.12 · 20:00, which fits; Accept &amp; open was refused, and a pill over the chat reads You don't have permission to take bookings"
                       aria-label="Refused · a level that can't take bookings">
                       <img class="light-only" src="assets/bk-refusal-light.webp" alt="" width="879" height="842" loading="lazy" />
                       <img class="dark-only" src="assets/bk-refusal-dark.webp" alt="" width="879" height="842" loading="lazy" />
@@ -1038,14 +1158,14 @@
                       data-label="WhatsApp Business app · the restaurant phone and MGT on one number"
                       data-alt="Lucía's thread after the restaurant phone joined the number: the name saved on the phone, Lucía (terraza), in the header; her follow-up question marked edited; a reply typed on the phone marked phone; and a message she deleted, shown as Message deleted by the customer"
                       aria-label="WhatsApp Business app · the restaurant phone and MGT on one number">
-                      <img class="light-only" src="assets/bk-wa-coexist-light.webp" alt="" width="879" height="560" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-wa-coexist-dark.webp" alt="" width="879" height="560" loading="lazy" />
+                      <img class="light-only" src="assets/bk-wa-coexist-light.webp" alt="" width="879" height="480" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-wa-coexist-dark.webp" alt="" width="879" height="480" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-wa-moved-light.webp"
                       data-dark="assets/bk-wa-moved-dark.webp"
                       data-label="Booking moved · the guest&#39;s reply already drafted"
-                      data-alt="Sofía García's chat after her booking was moved to 21:00: the linked booking reads Tue 08.12 · 21:00 · 4 guests · tables 6, 7, and the reply box already holds a Spanish message telling her the new time, ready to Send"
+                      data-alt="Sofía García's chat after her booking was moved to 21:00: the linked booking reads Mon 28.12 · 21:00 · 4 guests · tables 6, 7, and the reply box already holds a Spanish message telling her the new time, ready to Send"
                       aria-label="Booking moved · the guest&#39;s reply already drafted">
                       <img class="light-only" src="assets/bk-wa-moved-light.webp" alt="" width="879" height="842" loading="lazy" />
                       <img class="dark-only" src="assets/bk-wa-moved-dark.webp" alt="" width="879" height="842" loading="lazy" />
@@ -1054,7 +1174,7 @@
                       data-light="assets/bk-wa-media-light.webp"
                       data-dark="assets/bk-wa-media-dark.webp"
                       data-label="WhatsApp media · photos, voice notes and PDFs"
-                      data-alt="A thread for a party of 12 with a photo captioned Así es la mesa que nos gustaría, a voice message with a play button, and a PDF, menu-grupos-2026.pdf, with an Open link; the draft below reads 12 guests · Fri 11.12 · 20:30, rated Check it, with a warning that the kitchen may be busy at 20:30"
+                      data-alt="A thread for a party of 12 with a photo captioned Así es la mesa que nos gustaría, a voice message with a play button, and a PDF, menu-grupos-2026.pdf, with an Open link; the draft below reads 12 guests · Fri 25.12 · 20:30, rated Check it, and fits at 20:30"
                       aria-label="WhatsApp media · photos, voice notes and PDFs">
                       <img class="light-only" src="assets/bk-wa-media-light.webp" alt="" width="879" height="842" loading="lazy" />
                       <img class="dark-only" src="assets/bk-wa-media-dark.webp" alt="" width="879" height="842" loading="lazy" />
@@ -1099,18 +1219,51 @@
                   <p class="desc">
                     A staff scheduling app for the same restaurant: an employee
                     roster with roles and working patterns, day-off and holiday
-                    requests, and an auto-generator that fills the week from the
-                    restaurant's real staffing rules, plus a PDF export that
-                    refuses to print an incomplete rota. v16.0.0 brought it onto
-                    MGT Bookings' design system and added split shifts, a
-                    per-weekday shift template, and compare-and-swap guards on
-                    its settings writes.
+                    requests, and a rota generated from the restaurant's real
+                    staffing rules.
                   </p>
                   <ul class="stats">
                     <li>React 19 · Vite</li>
                     <li>Firebase RTDB + Auth</li>
                     <li>175+ commits</li>
                   </ul>
+                  <section class="hl" aria-roledescription="carousel" aria-label="Highlights">
+                    <div class="hl-head">
+                      <span class="hl-eyebrow">Highlights</span>
+                      <span class="hl-count" aria-live="polite">1 / 6</span>
+                      <div class="hl-nav">
+                        <button type="button" class="hl-btn hl-prev" aria-label="Previous highlight" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+                        <button type="button" class="hl-btn hl-next" aria-label="Next highlight"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+                      </div>
+                    </div>
+                    <ol class="hl-track" tabindex="0">
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="1 of 6: Auto-generator">
+                        <h4 class="hl-title">Auto-generator</h4>
+                        <p>Fills the week from the restaurant&#39;s real staffing rules</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="2 of 6: Safe PDF export">
+                        <h4 class="hl-title">Safe PDF export</h4>
+                        <p>Refuses to print an incomplete rota</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="3 of 6: Guarded settings">
+                        <h4 class="hl-title">Guarded settings</h4>
+                        <p>Compare-and-swap guards on every settings write, as in MGT Bookings</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="4 of 6: Per-weekday template">
+                        <h4 class="hl-title">Per-weekday template</h4>
+                        <p>A shift template with its own headcount and times for each weekday</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="5 of 6: Split shifts">
+                        <h4 class="hl-title">Split shifts</h4>
+                        <p>One person, two shifts on the same day, planned as one</p>
+                      </li>
+                      <li class="hl-slide" aria-roledescription="slide" aria-label="6 of 6: Shared design">
+                        <h4 class="hl-title">Shared design</h4>
+                        <p>Moved onto MGT Bookings&#39; design system in v16.0.0</p>
+                      </li>
+                    </ol>
+                    <div class="hl-progress" aria-hidden="true"><i></i></div>
+                  </section>
                 </div>
                 <div class="gallery">
                   <button class="shot gallery-main" type="button" aria-label="Enlarge screenshot">

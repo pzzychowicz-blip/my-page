@@ -187,7 +187,9 @@
      The track is a horizontal scroll-snap list, so swiping works without
      this. Here: ‹ › step one card, the count and progress bar follow the
      card in view (read from scrollLeft, so a swipe updates them too), and
-     ←/→ step while the track has focus. */
+     ←/→ step while the track has focus. The room a short highlight leaves
+     under it lists the highlights that come next, as many as fit, each a
+     button to its card. */
   document.querySelectorAll(".hl").forEach(function (hl) {
     var track = hl.querySelector(".hl-track");
     var slides = [].slice.call(hl.querySelectorAll(".hl-slide"));
@@ -211,7 +213,10 @@
       prev.disabled = i === 0;
       next.disabled = i === n - 1;
       bar.style.setProperty("--hl-p", ((i + 1) / n).toFixed(4));
-      slides.forEach(function (s, j) { s.setAttribute("aria-hidden", j === i ? "false" : "true"); });
+      slides.forEach(function (s, j) {
+        s.setAttribute("aria-hidden", j === i ? "false" : "true");
+        s.inert = j !== i; // the rows of a card out of view take no Tab stop
+      });
     }
 
     function go(i) {
@@ -220,6 +225,69 @@
       track.scrollTo({ left: targetLeft, behavior: reducedMotion.matches ? "auto" : "smooth" });
       paint(i);
     }
+
+    // Measured with every list empty: the card is as tall as the tallest text or
+    // the gallery beside it, whichever is more, and the lists never add to that.
+    var ROW = 34;
+    var RULE = 21; // the list's margin, border and padding
+    var titles = slides.map(function (s) { return s.querySelector(".hl-title").textContent; });
+    var lists = slides.map(function (s) {
+      var ol = document.createElement("ol");
+      ol.className = "hl-next-list";
+      ol.setAttribute("aria-label", "Next highlights");
+      s.appendChild(ol);
+      return ol;
+    });
+    function fillLists() {
+      lists.forEach(function (ol) { ol.hidden = true; });
+      var room = track.clientHeight;
+      var fits = slides.map(function (s) {
+        var p = s.querySelector("p");
+        var text = p.getBoundingClientRect().bottom - s.getBoundingClientRect().top;
+        return Math.max(0, Math.floor((room - text - RULE) / ROW));
+      });
+      lists.forEach(function (ol, i) {
+        ol.textContent = "";
+        for (var k = 1; k <= Math.min(fits[i], n - 1); k++) {
+          (function (to) {
+            var li = document.createElement("li");
+            var b = document.createElement("button");
+            b.type = "button";
+            b.innerHTML = '<span class="hl-n"></span><span class="hl-t"></span>' +
+              '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>';
+            b.querySelector(".hl-n").textContent = to + 1;
+            b.querySelector(".hl-t").textContent = titles[to];
+            b.addEventListener("click", function (e) {
+              go(to);
+              // detail 0 is a key's press: its button has just left the view
+              if (e.detail === 0) track.focus({ preventScroll: true });
+            });
+            li.appendChild(b);
+            ol.appendChild(li);
+          })((i + k) % n); // the last cards lead back to the first
+        }
+        ol.hidden = fits[i] < 1;
+      });
+      // Whatever the sums said, a list that made the card taller loses rows.
+      while (track.clientHeight > room + 1) {
+        var most = lists.reduce(function (m, ol) { return !ol.hidden && ol.children.length > m.children.length ? ol : m; }, document.createElement("ol"));
+        if (!most.lastChild) break;
+        most.removeChild(most.lastChild);
+        if (!most.lastChild) most.hidden = true;
+      }
+    }
+    fillLists();
+    // The card's height follows the gallery's, which changes with the picture shown.
+    var last = track.clientWidth + "x" + track.clientHeight;
+    function refill() {
+      var now = track.clientWidth + "x" + track.clientHeight;
+      if (now === last) return;
+      fillLists();
+      last = track.clientWidth + "x" + track.clientHeight;
+    }
+    if (window.ResizeObserver) new ResizeObserver(refill).observe(track);
+    else window.addEventListener("resize", refill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fillLists);
 
     prev.addEventListener("click", function () { go(indexInView() - 1); });
     next.addEventListener("click", function () { go(indexInView() + 1); });
