@@ -226,7 +226,8 @@
       paint(i);
     }
 
-    // Measured with every list empty, so the tallest text alone sets the height.
+    // Measured with every list empty: the card is as tall as the tallest text or
+    // the gallery beside it, whichever is more, and the lists never add to that.
     var ROW = 34;
     var RULE = 21; // the list's margin, border and padding
     var titles = slides.map(function (s) { return s.querySelector(".hl-title").textContent; });
@@ -242,7 +243,8 @@
       var room = track.clientHeight;
       var fits = slides.map(function (s) {
         var p = s.querySelector("p");
-        return Math.floor((room - (p.offsetTop + p.offsetHeight) - RULE) / ROW);
+        var text = p.getBoundingClientRect().bottom - s.getBoundingClientRect().top;
+        return Math.max(0, Math.floor((room - text - RULE) / ROW));
       });
       lists.forEach(function (ol, i) {
         ol.textContent = "";
@@ -266,14 +268,25 @@
         }
         ol.hidden = fits[i] < 1;
       });
+      // Whatever the sums said, a list that made the card taller loses rows.
+      while (track.clientHeight > room + 1) {
+        var most = lists.reduce(function (m, ol) { return !ol.hidden && ol.children.length > m.children.length ? ol : m; }, document.createElement("ol"));
+        if (!most.lastChild) break;
+        most.removeChild(most.lastChild);
+        if (!most.lastChild) most.hidden = true;
+      }
     }
     fillLists();
-    var lastWidth = track.clientWidth;
-    window.addEventListener("resize", function () {
-      if (track.clientWidth === lastWidth) return;
-      lastWidth = track.clientWidth;
+    // The card's height follows the gallery's, which changes with the picture shown.
+    var last = track.clientWidth + "x" + track.clientHeight;
+    function refill() {
+      var now = track.clientWidth + "x" + track.clientHeight;
+      if (now === last) return;
       fillLists();
-    });
+      last = track.clientWidth + "x" + track.clientHeight;
+    }
+    if (window.ResizeObserver) new ResizeObserver(refill).observe(track);
+    else window.addEventListener("resize", refill);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fillLists);
 
     prev.addEventListener("click", function () { go(indexInView() - 1); });
