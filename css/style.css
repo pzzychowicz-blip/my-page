@@ -340,7 +340,7 @@ h2 {
   padding: clamp(28px, 4vw, 52px);
 }
 
-/* min-width 0: the highlights track (18 card-wide columns) must not prop
+/* min-width 0: the highlights track (one card-wide column each) must not prop
    the column open once the grid collapses to one 1fr column. */
 .project-copy { min-width: 0; }
 
@@ -613,7 +613,7 @@ h2 {
   border-radius: inherit;
   background: var(--accent);
   transform-origin: left center;
-  transform: scaleX(var(--hl-p, 0.0556));
+  transform: scaleX(var(--hl-p, 0.0476));
   transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
