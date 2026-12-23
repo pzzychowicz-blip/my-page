@@ -187,7 +187,9 @@
      The track is a horizontal scroll-snap list, so swiping works without
      this. Here: ‹ › step one card, the count and progress bar follow the
      card in view (read from scrollLeft, so a swipe updates them too), and
-     ←/→ step while the track has focus. */
+     ←/→ step while the track has focus. The room a short highlight leaves
+     under it lists the highlights that come next, as many as fit, each a
+     button to its card. */
   document.querySelectorAll(".hl").forEach(function (hl) {
     var track = hl.querySelector(".hl-track");
     var slides = [].slice.call(hl.querySelectorAll(".hl-slide"));
@@ -211,7 +213,10 @@
       prev.disabled = i === 0;
       next.disabled = i === n - 1;
       bar.style.setProperty("--hl-p", ((i + 1) / n).toFixed(4));
-      slides.forEach(function (s, j) { s.setAttribute("aria-hidden", j === i ? "false" : "true"); });
+      slides.forEach(function (s, j) {
+        s.setAttribute("aria-hidden", j === i ? "false" : "true");
+        s.inert = j !== i; // the rows of a card out of view take no Tab stop
+      });
     }
 
     function go(i) {
@@ -220,6 +225,56 @@
       track.scrollTo({ left: targetLeft, behavior: reducedMotion.matches ? "auto" : "smooth" });
       paint(i);
     }
+
+    // Measured with every list empty, so the tallest text alone sets the height.
+    var ROW = 34;
+    var RULE = 21; // the list's margin, border and padding
+    var titles = slides.map(function (s) { return s.querySelector(".hl-title").textContent; });
+    var lists = slides.map(function (s) {
+      var ol = document.createElement("ol");
+      ol.className = "hl-next-list";
+      ol.setAttribute("aria-label", "Next highlights");
+      s.appendChild(ol);
+      return ol;
+    });
+    function fillLists() {
+      lists.forEach(function (ol) { ol.hidden = true; });
+      var room = track.clientHeight;
+      var fits = slides.map(function (s) {
+        var p = s.querySelector("p");
+        return Math.floor((room - (p.offsetTop + p.offsetHeight) - RULE) / ROW);
+      });
+      lists.forEach(function (ol, i) {
+        ol.textContent = "";
+        for (var k = 1; k <= Math.min(fits[i], n - 1); k++) {
+          (function (to) {
+            var li = document.createElement("li");
+            var b = document.createElement("button");
+            b.type = "button";
+            b.innerHTML = '<span class="hl-n"></span><span class="hl-t"></span>' +
+              '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>';
+            b.querySelector(".hl-n").textContent = to + 1;
+            b.querySelector(".hl-t").textContent = titles[to];
+            b.addEventListener("click", function (e) {
+              go(to);
+              // detail 0 is a key's press: its button has just left the view
+              if (e.detail === 0) track.focus({ preventScroll: true });
+            });
+            li.appendChild(b);
+            ol.appendChild(li);
+          })((i + k) % n); // the last cards lead back to the first
+        }
+        ol.hidden = fits[i] < 1;
+      });
+    }
+    fillLists();
+    var lastWidth = track.clientWidth;
+    window.addEventListener("resize", function () {
+      if (track.clientWidth === lastWidth) return;
+      lastWidth = track.clientWidth;
+      fillLists();
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fillLists);
 
     prev.addEventListener("click", function () { go(indexInView() - 1); });
     next.addEventListener("click", function () { go(indexInView() + 1); });
