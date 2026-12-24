@@ -249,14 +249,14 @@
                   </button>
                   <div class="gallery-caption">
                     <span class="cap-label">Timeline · the day's service at a glance</span>
-                    <span class="cap-count">1 / 104</span>
+                    <span class="cap-count">1 / 106</span>
                   </div>
                   <div class="thumbs">
                     <button type="button" class="thumb is-active"
                       data-light="assets/bk-timeline-light.webp"
                       data-dark="assets/bk-timeline-dark.webp"
                       data-label="Timeline · the day's service at a glance"
-                      data-alt="Gantt-style timeline of reservations across 13 tables, zoomed so every confirmed booking carries its start-time pill, with a live now-line, seated blocks in green, a pending request in yellow, waitlist ghosts and a blocked table"
+                      data-alt="Gantt-style timeline of reservations across 13 tables, zoomed so every confirmed booking carries its start-time pill, with a live now-line, seated blocks in green with the party&#39;s name in the dashed outline of its booked time, a pending request in yellow, waitlist ghosts and a blocked table"
                       aria-label="Timeline · the day's service at a glance">
                       <img class="light-only" src="assets/bk-timeline-light.webp" alt="" width="1440" height="953" loading="lazy" />
                       <img class="dark-only" src="assets/bk-timeline-dark.webp" alt="" width="1440" height="953" loading="lazy" />
@@ -265,7 +265,7 @@
                       data-light="assets/bk-full-timeline-light.webp"
                       data-dark="assets/bk-full-timeline-dark.webp"
                       data-label="Full screen · all 13 tables under one thin bar"
-                      data-alt="The Timeline filling the screen on a packed Saturday: the header is gone, and one thin bar holds the date, zoom, row height set to Fit, notices, WhatsApp, the view, Walk-in and + New, above all 13 tables with every booking's start time"
+                      data-alt="The Timeline filling the screen on a packed Saturday: the header is gone, and one thin bar holds the date, zoom, row height set to Fit, notices, WhatsApp, the view, Walk-in and + New, above all 13 tables with every booking's start time, with the legend under them"
                       aria-label="Full screen · all 13 tables under one thin bar">
                       <img class="light-only" src="assets/bk-full-timeline-light.webp" alt="" width="1440" height="860" loading="lazy" />
                       <img class="dark-only" src="assets/bk-full-timeline-dark.webp" alt="" width="1440" height="860" loading="lazy" />
@@ -283,7 +283,7 @@
                       data-light="assets/bk-turnaround-light.webp"
                       data-dark="assets/bk-turnaround-dark.webp"
                       data-label="Turnaround · the table held between sittings"
-                      data-alt="Close-up of a few timeline rows with the separation-between-bookings setting on: each block draws a paler tail past its end time, reserving turnaround the optimiser refuses to seat into"
+                      data-alt="Close-up of a few timeline rows with the separation-between-bookings setting on: each block draws a paler tail past its end time, reserving turnaround the optimiser refuses to seat into; parties that have just sat down are named in the dashed outline of their booked time"
                       aria-label="Turnaround · the table held between sittings">
                       <img class="light-only" src="assets/bk-turnaround-light.webp" alt="" width="1440" height="732" loading="lazy" />
                       <img class="dark-only" src="assets/bk-turnaround-dark.webp" alt="" width="1440" height="732" loading="lazy" />
@@ -404,6 +404,15 @@
                       aria-label="Drag to reassign · move, swap, or displace a table">
                       <img class="light-only" src="assets/bk-drag-light.webp" alt="" width="1440" height="220" loading="lazy" />
                       <img class="dark-only" src="assets/bk-drag-dark.webp" alt="" width="1440" height="220" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-seated-drag-light.webp"
+                      data-dark="assets/bk-seated-drag-dark.webp"
+                      data-label="Drag a seated party · its name and booked time move with it"
+                      data-alt="Wendy Klein, already seated, being dragged onto table 10: the free row turns blue, and the dashed outline of the booked time moves with the green block, with the party&#39;s name and the Assign button inside it"
+                      aria-label="Drag a seated party · its name and booked time move with it">
+                      <img class="light-only" src="assets/bk-seated-drag-light.webp" alt="" width="1440" height="220" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-seated-drag-dark.webp" alt="" width="1440" height="220" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-swap-light.webp"
@@ -625,10 +634,19 @@
                       data-light="assets/bk-edit-light.webp"
                       data-dark="assets/bk-edit-dark.webp"
                       data-label="Booking editor · status, tables, tags and occasion"
-                      data-alt="Edit booking for Lucía García, a regular with 8 past visits: date, time, seating, guests, duration, tables, status buttons, notes, guest tags with Allergy ticked, occasion with Birthday ticked and a deposit, above a ⋯ menu, Back and Save booking"
+                      data-alt="Edit booking for Lucía García, a regular with 8 past visits: date, time, seating, guests, duration, tables, its status, Confirmed, over the buttons that change it, notes, guest tags with Allergy ticked, occasion with Birthday ticked and a deposit, above a ⋯ menu, Back and Save booking"
                       aria-label="Booking editor · status, tables, tags and occasion">
                       <img class="light-only" src="assets/bk-edit-light.webp" alt="" width="660" height="1160" loading="lazy" />
                       <img class="dark-only" src="assets/bk-edit-dark.webp" alt="" width="660" height="1160" loading="lazy" />
+                    </button>
+                    <button type="button" class="thumb"
+                      data-light="assets/bk-duration-reset-light.webp"
+                      data-dark="assets/bk-duration-reset-dark.webp"
+                      data-label="Duration · changed by hand, one tap to put back"
+                      data-alt="The date, time, seating and guests of a booking, its duration raised to 120 min with the end at 23:30, and a Reset to 90 min button at the end of the row"
+                      aria-label="Duration · changed by hand, one tap to put back">
+                      <img class="light-only" src="assets/bk-duration-reset-light.webp" alt="" width="580" height="265" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-duration-reset-dark.webp" alt="" width="580" height="265" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-form-menu-light.webp"
@@ -825,8 +843,8 @@
                       data-label="Walk-in · seat a party in seconds"
                       data-alt="Walk-in form for 2 at 20:30: a table picker grouped by cluster with each busy table marked busy in red, tables 10, 11 and 12 free, and a warning that the kitchen may be busy"
                       aria-label="Walk-in · seat a party in seconds">
-                      <img class="light-only" src="assets/bk-walkin-light.webp" alt="" width="660" height="987" loading="lazy" />
-                      <img class="dark-only" src="assets/bk-walkin-dark.webp" alt="" width="660" height="987" loading="lazy" />
+                      <img class="light-only" src="assets/bk-walkin-light.webp" alt="" width="660" height="1058" loading="lazy" />
+                      <img class="dark-only" src="assets/bk-walkin-dark.webp" alt="" width="660" height="1058" loading="lazy" />
                     </button>
                     <button type="button" class="thumb"
                       data-light="assets/bk-block-light.webp"

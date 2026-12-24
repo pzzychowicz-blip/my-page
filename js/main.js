@@ -153,6 +153,25 @@
     });
     var current = 0;
 
+    // A short, wide picture leaves room beside the copy: the slide's own
+    // description goes there, under its caption, and the strip takes the rest.
+    // Never on a slide where it would make the card taller. Hidden from a screen
+    // reader, which has the same words as the picture's alt. Only in a gallery with
+    // a link under it: without one, the strip alone fills the column.
+    var desc = document.createElement("p");
+    desc.className = "gallery-desc";
+    desc.setAttribute("aria-hidden", "true");
+    desc.hidden = true;
+    gallery.querySelector(".gallery-caption").after(desc);
+    function describe() {
+      if (!gallery.querySelector(".project-links")) return;
+      desc.hidden = true;
+      var before = gallery.offsetHeight;
+      desc.textContent = items[current].alt.replace(/\.?$/, ".");
+      desc.hidden = false;
+      if (gallery.offsetHeight > before) desc.hidden = true;
+    }
+
     // edge fades only where there is more strip to scroll to
     function updateFades() {
       strip.classList.toggle("at-start", strip.scrollLeft < 10);
@@ -171,8 +190,12 @@
       capLabel.textContent = items[i].label;
       capCount.textContent = (i + 1) + " / " + items.length;
       thumbs.forEach(function (t, j) { t.classList.toggle("is-active", j === i); });
+      describe();
       thumbs[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     }
+    // The room changes with the picture's height, once it has loaded, and the width.
+    if (window.ResizeObserver) new ResizeObserver(describe).observe(main);
+    else window.addEventListener("resize", describe);
 
     thumbs.forEach(function (thumb, i) {
       thumb.addEventListener("click", function () { select(i); });
